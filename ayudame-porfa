@@ -28,7 +28,7 @@ void setup() {
 
   _lcd.init();
   _lcd.backlight();
-  _lcd.setCursor(0,0);
+  _lcd.setCursor(0, 0);
   _lcd.print("Maceta Autorriego");
   Serial.println("Maceta autorriego");
   delay(2000);
@@ -53,7 +53,7 @@ void _iniciar_riego() {
 
   digitalWrite(_led_amarillo, HIGH);
   _lcd.clear();
-  _lcd.setCursor(0,0);
+  _lcd.setCursor(0, 0);
   _lcd.print("Regando...");
   Serial.println("Regando....");
   fnSonar();
@@ -71,37 +71,37 @@ void _iniciar_riego() {
 }
 
 void _mostrar_tiempo(unsigned long _tiempo_actual) {
-if (_ultimo_riego == 0) return;
+  if (_ultimo_riego == 0) return;
 
-unsigned long _tiempo_pasado = (_tiempo_actual - _ultimo_riego) / 1000;
-int _horas = _tiempo_pasado / 3600;
-int _minutos = (_tiempo_pasado % 3600) / 60;
-int _segundos = _tiempo_pasado % 60;
+  unsigned long _tiempo_pasado = (_tiempo_actual - _ultimo_riego) / 1000;
+  int _horas = _tiempo_pasado / 3600;
+  int _minutos = (_tiempo_pasado % 3600) / 60;
+  int _segundos = _tiempo_pasado % 60;
 
-_lcd.clear();
-_lcd.setCursor(0,0);
-_lcd.print("Ult. riego:");
-Serial.print("Ult. riego:");
-_lcd.setCursor(0,1);
-if (_horas < 10) _lcd.print("0");
-_lcd.print(_horas);
-_lcd.print(":");
-Serial.print(_horas); Serial.print(":");
-if (_minutos < 10) _lcd.print("0");
-_lcd.print(_minutos);
-_lcd.print(":");
-Serial.print(_minutos); Serial.print(":");
-if (_segundos < 10) _lcd.print("0");
-_lcd.print(_segundos);
-Serial.print(_segundos); Serial.print(":");
+  _lcd.clear();
+  _lcd.setCursor(0, 0);
+  _lcd.print("Ult. riego:");
+  Serial.print("Ult. riego:");
+  _lcd.setCursor(0, 1);
+  if (_horas < 10) _lcd.print("0");
+  _lcd.print(_horas);
+  _lcd.print(":");
+  Serial.print(_horas); Serial.print(":");
+  if (_minutos < 10) _lcd.print("0");
+  _lcd.print(_minutos);
+  _lcd.print(":");
+  Serial.print(_minutos); Serial.print(":");
+  if (_segundos < 10) _lcd.print("0");
+  _lcd.print(_segundos);
+  Serial.print(_segundos); Serial.print(":");
 
-if (_tiempo_pasado < 60) {
-digitalWrite(_led_verde, HIGH);
-digitalWrite(_led_rojo, LOW);
-} else if (_tiempo_pasado > 3600) {
-digitalWrite(_led_verde, LOW);
-digitalWrite(_led_rojo, HIGH);
-}
+  if (_tiempo_pasado < 60) {
+    digitalWrite(_led_verde, HIGH);
+    digitalWrite(_led_rojo, LOW);
+  } else if (_tiempo_pasado > 3600) {
+    digitalWrite(_led_verde, LOW);
+    digitalWrite(_led_rojo, HIGH);
+  }
 }
 
 void fnSonar() {
